@@ -1,0 +1,16 @@
+<p>{{ stockTitle() }}</p>
+
+<ol>
+  @for (stock of stockList(); track stock.id) {
+  @if (stock.quantity >= 2) {
+  <li>
+    {{ stock.name }} -
+    <strong [class.text-danger]="stock.quantity < 5" [class.text-success]="stock.quantity >= 10">{{
+      stock.quantity
+    }}</strong>
+    - {{ stock.existence }}
+  </li>
+  } @else {
+  <li>Datos menores a 2</li>
+  } }
+</ol>

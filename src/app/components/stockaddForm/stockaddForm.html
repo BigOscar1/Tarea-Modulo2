@@ -1,0 +1,63 @@
+<div class="row">
+  <div class="col-12">
+    <form autocomplete="off" [formGroup]="myForm" (ngSubmit)="guardar()">
+      <div class="row">
+        <div class="d-flex flex-row align-items-center mb-3">
+          <div class="p-2">
+            <label>Producto:</label>
+          </div>
+          <input type="text" class="form-control" placeholder="Nombre" formControlName="product" />
+        </div>
+        <div class="row mb-3 text-danger">
+          @if (myForm.get('product')?.touched && myForm.get('product')?.invalid) { @if
+          (myForm.get('product')?.errors?.['required']) {
+          <small>El nombre es obligatorio.</small>
+          } @if (myForm.get('product')?.errors?.['minlength']) {
+          <small>Mínimo 5 caracteres.</small>
+          } }
+        </div>
+      </div>
+      <div class="row">
+        <div class="d-flex flex-row align-items-center mb-3">
+          <div class="p-2">
+            <label>Cantidad:</label>
+          </div>
+          <input type="number" class="form-control" placeholder="0" formControlName="quantity" />
+        </div>
+        <div class="row mb-3 text-danger">
+          @if (myForm.get('quantity')?.touched && myForm.get('quantity')?.invalid) { @if
+          (myForm.get('quantity')?.errors?.['required']) {
+          <small>El stock es obligatorio.</small>
+          } @if (myForm.get('quantity')?.errors?.['min']) {
+          <small>No se permite stock negativo.</small>
+          } }
+        </div>
+      </div>
+      <div class="row">
+        <div class="d-flex flex-row align-items-center mb-3">
+          <div class="p-2">
+            <label>Existencia:</label>
+          </div>
+          <input type="number" class="form-control" placeholder="0" formControlName="existence" />
+        </div>
+        <div class="row mb-3 text-danger">
+          @if (myForm.get('existence')?.touched && myForm.get('existence')?.invalid) { @if
+          (myForm.get('existence')?.errors?.['required']) {
+          <small>el Valor de existencia es obligatorio.</small>
+          } @if (myForm.get('existence')?.errors?.['min']) {
+          <small>No se permite existencia negativo.</small>
+          } @if (myForm.get('existence')?.errors?.['max']) {
+          <small>El valor maximo es 1.</small>
+          } }
+        </div>
+      </div>
+      <div class="row">
+        <div class="d-flex flex-row align-items-center mb-3">
+          <div class="p-2">
+            <button type="submit" class="btn btn-success">Guardar</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

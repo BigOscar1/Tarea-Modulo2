@@ -1,0 +1,15 @@
+<h1>{{this.name()}}</h1>
+
+<h4>Práctica Módulo 2 (Tarea)</h4>
+
+<hr>
+
+
+<div class="row">
+  <div class="col">
+    <app-stockadd-form (OnNewStock)="stockService.addStock($event)"></app-stockadd-form>
+  </div>
+  <div class="col">
+    <app-stack-list [stockList]="stockService.stockList() "></app-stack-list>
+  </div>
+</div>
